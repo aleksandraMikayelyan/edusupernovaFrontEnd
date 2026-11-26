@@ -408,7 +408,7 @@ const ReadingWritingTest = ({ session }) => {
               )}
               <SubmitBtn
                 onClick={handleSubmit}
-                disabled={submitting}
+                disabled={submitting || !allAnswered}
                 submitting={submitting}
               />
             </div>

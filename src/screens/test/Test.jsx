@@ -55,7 +55,7 @@ const getWordCount = (text) =>
   text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
 
 const isFreeText = (type) =>
-  ["ESSAY", "OPEN_ENDED", "NUMERIC_INPUT"].includes(type?.toUpperCase());
+  ["ESSAY", "OPEN_ENDED", "NUMERIC_INPUT", "SHORT_ANSWER"].includes(type?.toUpperCase());
 
 const typeLabel = (type) => {
   switch (type?.toUpperCase()) {
@@ -369,7 +369,7 @@ const TestScreen = () => {
         <div style={{ flex:1, padding:"0 8px" }}>
           <DrawerItem Icon={House}    label="Home"    onClick={() => confirmLeave("/")} />
           <DrawerItem Icon={BookOpen} label="Units"   onClick={() => { setDrawerOpen(false); navigate(-1); }} />
-          <DrawerItem Icon={User}     label="Profile" onClick={() => setDrawerOpen(false)} />
+          <DrawerItem Icon={User}     label="Profile" onClick={() => confirmLeave("/profile")} />
         </div>
         <div style={{ padding:"12px 8px 0", borderTop:"1px solid #F1F5F9" }}>
           <DrawerItem Icon={SignOut} label="Log out" danger

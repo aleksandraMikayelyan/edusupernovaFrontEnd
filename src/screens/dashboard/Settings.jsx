@@ -142,8 +142,8 @@ const Settings = () => {
       setPwStatus({ loading: false, msg: "New passwords do not match.", type: "error" });
       return;
     }
-    if (pw.next.length < 6) {
-      setPwStatus({ loading: false, msg: "Password must be at least 6 characters.", type: "error" });
+    if (pw.next.length < 8) {
+      setPwStatus({ loading: false, msg: "Password must be at least 8 characters.", type: "error" });
       return;
     }
     setPwStatus({ loading: true, msg: null, type: null });
@@ -258,7 +258,7 @@ const Settings = () => {
         <Section
           icon={<Key size={20} weight="bold" color={BRAND} />}
           title="Change Password"
-          subtitle="Choose a strong password of at least 6 characters."
+          subtitle="Choose a strong password of at least 8 characters."
         >
           {[
             { key: "current", label: "Current password",  placeholder: "Enter current password" },

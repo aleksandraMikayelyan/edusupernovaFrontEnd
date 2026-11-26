@@ -35,7 +35,7 @@ export const AuthApi = {
   /** Returns MessageResponse (202). Account inactive until verifyEmail succeeds. */
   register: (username, email, password) => client.post("/users/register", { username, email, password }),
   /** Step 2 of registration — validates the 6-digit code and returns AuthResponse (200). */
-  verifyEmail: (email, code)            => client.post("/users/verify-email", { email, code }),
+  verifyEmail: (email, code)            => client.post("/users/verify-email", { email, verificationCode: code }),
   /** Google OAuth — send the Google ID token; backend returns AuthResponse */
   googleAuth: (token)                   => client.post("/users/google-auth", { idToken: token }),
 };
